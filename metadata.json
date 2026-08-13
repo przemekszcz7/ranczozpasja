@@ -1,0 +1,6 @@
+{
+  "name": "Ranczo z Pasją",
+  "description": "Ranczo z Pasją w Lubni – nauka jazdy konnej i przejażdżki bryczką. Wyjątkowa atmosfera dla całej rodziny.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

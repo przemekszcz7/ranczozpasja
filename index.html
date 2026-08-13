@@ -280,14 +280,19 @@
 
       @media (max-width: 768px) {
         .nav-toggle-label { display: flex; }
+        .header {
+          backdrop-filter: none;
+          -webkit-backdrop-filter: none;
+          background: rgba(8, 7, 11, 0.98);
+        }
         .nav-menu {
           position: fixed;
           top: 76px;
           left: 0;
           width: 100%;
-          background: rgba(8, 7, 11, 0.97);
-          backdrop-filter: blur(24px);
-          -webkit-backdrop-filter: blur(24px);
+          background: rgba(8, 7, 11, 0.98);
+          backdrop-filter: none;
+          -webkit-backdrop-filter: none;
           border-bottom: 2px solid var(--border-glow);
           flex-direction: column;
           padding: 36px 24px 44px 24px;
@@ -295,9 +300,33 @@
           transform: translateY(-120%) scaleY(0.95);
           opacity: 0;
           pointer-events: none;
-          transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+          transition: transform 0.35s ease, opacity 0.3s ease;
           box-shadow: 0 24px 48px rgba(0, 0, 0, 0.9);
           border-radius: 0 0 24px 24px;
+          will-change: transform, opacity;
+        }
+
+        .dark-card, .feature-row, .contact-card, .chip, .hero-badge {
+          backdrop-filter: none !important;
+          -webkit-backdrop-filter: none !important;
+        }
+
+        .hero-bg {
+          filter: saturate(0.85);
+          transition: none !important;
+          transform: none !important;
+        }
+
+        .hero:hover .hero-bg {
+          transform: none !important;
+        }
+
+        .hero-badge {
+          animation: fadeInUp 0.8s ease both !important;
+        }
+
+        .gallery-item, .feature-row, .dark-card, .btn {
+          will-change: transform;
         }
 
         .nav-toggle:checked ~ .nav-menu {
@@ -1158,11 +1187,11 @@
         </p>
         <div class="chips-row">
           <span class="chip">
-            <svg class="svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v5a6 6 0 0 0 12 0V3"/><circle cx="6" cy="3" r="1.5"/><circle cx="18" cy="3" r="1.5"/><circle cx="8" cy="11" r="1"/><circle cx="16" cy="11" r="1"/><circle cx="10" cy="14" r="1"/><circle cx="14" cy="14" r="1"/></svg>
+            <svg class="svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
             Nauka jazdy konnej
           </span>
           <span class="chip">
-            <svg class="svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7m0 4v7m-9-6h7m4 0h7m-3.2-11.2l-4.9 4.9m-5.8 5.8l-4.9 4.9m15.6 0l-4.9-4.9m-5.8-5.8l-4.9-4.9"/></svg>
+            <svg class="svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
             Przejażdżki bryczką
           </span>
           <span class="chip">
@@ -1209,7 +1238,7 @@
             <div class="features-list">
               <div class="feature-row">
                 <div class="feature-icon">
-                  <svg class="svg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v5a6 6 0 0 0 12 0V3"/><circle cx="6" cy="3" r="1.5"/><circle cx="18" cy="3" r="1.5"/><circle cx="8" cy="11" r="1"/><circle cx="16" cy="11" r="1"/><circle cx="10" cy="14" r="1"/><circle cx="14" cy="14" r="1"/></svg>
+                  <svg class="svg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
                 </div>
                 <div class="feature-info">
                   <h3>Nauka jazdy konnej</h3>
@@ -1229,7 +1258,7 @@
 
               <div class="feature-row">
                 <div class="feature-icon">
-                  <svg class="svg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8a3 3 0 0 0 .8-5.9 3 3 0 0 0-5.8-1.4 3 3 0 0 0-5.5 1.7 3 3 0 0 0 2.5 5.6Z"/></svg>
+                  <svg class="svg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/><path d="M5 3v4M3 5h4M19 17v4M17 19h4"/></svg>
                 </div>
                 <div class="feature-info">
                   <h3>Wyjątkowa atmosfera</h3>
@@ -1303,7 +1332,7 @@
           <div class="ornament ornament-light">
             <span class="orn-line"></span>
             <span class="orn-mark">
-              <svg class="svg-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7m0 4v7m-9-6h7m4 0h7m-3.2-11.2l-4.9 4.9m-5.8 5.8l-4.9 4.9m15.6 0l-4.9-4.9m-5.8-5.8l-4.9-4.9"/></svg>
+              <svg class="svg-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/><path d="M5 3v4M3 5h4M19 17v4M17 19h4"/></svg>
             </span>
             <span class="orn-line"></span>
           </div>
